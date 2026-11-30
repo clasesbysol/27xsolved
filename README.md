@@ -60,6 +60,21 @@ se pueda habilitar desde el panel.
 2. Si usa `materia.html` con las secciones estándar, no hace falta nada más.
 3. Si tiene otra organización, agregar una entrada en `DEFS` de `access-tree.js` con `children` (o `build()` si se arma desde los datos) y, si es una página estática, `pages: {'archivo.html': {idDeSeccion: 'ruta/del/arbol'}}`. Marcar los bloques de ejercicios con `kind:'exercises'`.
 
+## Mail al alumno al darle acceso (v1.4.0)
+
+- **Primera vez** que guardás el acceso de un mail en **Panel de control → Accesos**: le llega un mail de bienvenida con el botón para abrir e instalar la app (`bienvenida.html`), cómo instalarla en Android/iPhone, a qué materias y contenidos tiene acceso y hasta qué fecha.
+- **Cada actualización** posterior (contenidos o duración): le llega un mail "Actualicé tu acceso" con cómo queda todo y el vencimiento.
+- Arriba de *Guardar acceso* hay un casillero **Avisarle por mail** (tildado por defecto) por si querés guardar sin avisar.
+- Si el mail falla, el acceso igual queda guardado y el panel avisa que no se pudo enviar.
+- El mail sale desde tu Gmail mediante la Edge Function `supabase/functions/access-email` (sólo la puede usar el administrador).
+
+**Pasos únicos para activarlo:**
+
+1. **Contraseña de aplicación de Gmail:** en clasesbysol@gmail.com → *Cuenta de Google → Seguridad* activar la verificación en 2 pasos (si no está) y entrar a <https://myaccount.google.com/apppasswords>. Crear una con nombre "27xSOLved" y copiar las 16 letras.
+2. **Secrets en Supabase:** *Edge Functions → Secrets* → agregar `GMAIL_USER` = `clasesbysol@gmail.com` y `GMAIL_APP_PASSWORD` = las 16 letras.
+3. **Publicar la función:** *Edge Functions → Deploy a new function → Via Editor*, nombre **`access-email`** (exacto), pegar el contenido de `supabase/functions/access-email/index.ts` y *Deploy*. Dejar activado *Verify JWT*. (Con la CLI: `supabase functions deploy access-email`.)
+4. Probar dándote acceso a un mail tuyo de prueba.
+
 ## Registro, año y privacidad
 - Ingreso con **Google** o **cuenta con correo y contraseña** (con confirmación por correo, aviso de no reutilizar la contraseña del Gmail y aclaración de que crear la cuenta no da acceso a las materias). Al crear la cuenta se pregunta el año.
 - El alumno cambia su año desde **Inicio** o **Configuración → Tu año**; se guarda en `student_profiles` y queda registrado en `student_year_changes`. Cambiar de año no modifica permisos.

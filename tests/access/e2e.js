@@ -476,6 +476,34 @@ const html=p=>p.evaluate(()=>document.body.innerHTML);
     await ctx.close();
   });
 
+  console.log('\n16 · Mail al alumno');
+  await test('16. Alumno nuevo → mail de bienvenida con link de instalación; después → mail de actualización',async()=>{
+    const P=await adminPanel(admin,base);
+    const NUEVO='mail-nuevo@gmail.com';
+    mock.mails.length=0;
+    await openStudent(P,NUEVO);
+    assert(/bienvenida/.test(await P.$eval('.xa-notify',n=>n.textContent)),'falta la opción de mail de bienvenida');
+    await openSubject(P,4,'quimica-general-4');
+    await tick(P,'quimica-general-4','*');
+    let msg=await save(P);assert(/Guardado/.test(msg)&&/bienvenida/.test(msg),msg);
+    assert(mock.mails.length===1,'mails: '+mock.mails.length);
+    let m=mock.mails[0];
+    assert(m.to===NUEVO&&m.kind==='welcome','mail 1: '+JSON.stringify(m));
+    assert(/\/bienvenida\.html$/.test(m.appUrl),'link: '+m.appUrl);
+    assert(m.items.some(i=>i.name==='Química General'&&/completa/i.test(i.detail)),'items: '+JSON.stringify(m.items));
+    assert(m.expiresAt&&new Date(m.expiresAt)>Date.now(),'vencimiento: '+m.expiresAt);
+    await P.click('[data-xa-duration="forever"]');
+    msg=await save(P);assert(/Guardado/.test(msg)&&/actualizaci/.test(msg),msg);
+    m=mock.mails[1];
+    assert(mock.mails.length===2&&m.kind==='update'&&m.expiresAt===null,'mail 2: '+JSON.stringify(m));
+    // Destildar el aviso: se guarda sin mandar mail.
+    await P.uncheck('[data-xa-notify]');
+    await P.click('[data-xa-duration="1m"]');
+    msg=await save(P);assert(/Guardado/.test(msg),msg);
+    assert(mock.mails.length===2,'no debía mandar mail');
+    await P.close();
+  });
+
   const errs=[admin,stc].flatMap(c=>c.errors).filter(e=>!/Failed to load resource|favicon|net::ERR/.test(e));
   await test('Sin errores de JavaScript en las páginas probadas',async()=>{assert(!errs.length,errs.join('\n'))});
   const s=H.summary();

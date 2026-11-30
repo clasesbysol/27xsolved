@@ -36,6 +36,7 @@
     users:[],grants:[],listLoaded:false,listError:'',
     year:null,originalYear:null,years:{},yearsAvailable:null,
     busy:false,loadingEmail:false,msg:'',msgType:'info',
+    notifyEmail:true,
   };
 
   // ---------- Supabase REST ----------
@@ -124,6 +125,30 @@
     }).filter(Boolean);
   }
 
+  // ---------- Mail al alumno (Edge Function supabase/functions/access-email) ----------
+  // Primera vez → bienvenida con el link para instalar la app; después → aviso de actualización.
+  // Siempre lleva lo que tiene habilitado ahora y hasta cuándo.
+  async function sendAccessEmail(email,kind,expires){
+    const t=token();
+    if(!t)throw new Error('No encontré la sesión.');
+    const items=allSubjects().filter(s=>sel(s.id).size).map(s=>({
+      name:s.name,
+      detail:T().describe(s.id,sel(s.id)).replace(/ · \d+ permisos? de contenido que ya no está$/,'')
+    }));
+    const appUrl=new URL('bienvenida.html',location.href.split('#')[0].split('?')[0]).toString();
+    const res=await fetch(`${CFG.supabaseUrl}/functions/v1/access-email`,{
+      method:'POST',cache:'no-store',
+      headers:{apikey:CFG.supabaseAnonKey,Authorization:`Bearer ${t}`,'Content-Type':'application/json'},
+      body:JSON.stringify({to:email,kind,items,expiresAt:expires,appUrl})
+    });
+    if(!res.ok){
+      let msg=`Error ${res.status}`;
+      try{const d=await res.json();msg=d?.error||d?.message||msg}catch(_){}
+      if(res.status===404)msg='falta publicar la función access-email en Supabase';
+      throw new Error(msg);
+    }
+  }
+
   // ---------- Acciones ----------
   async function loadList(){
     try{
@@ -166,6 +191,8 @@
     const durationChanged=!(st.profile&&st.duration==='keep');
     if(!changed.length&&!durationChanged){setMsg('No hay cambios para guardar.','info');return}
     st.busy=true;setMsg('Guardando…','info');
+    const firstTime=!st.profile;
+    let mailWarning='';
     try{
       const starts=st.duration==='keep'&&st.profile?.access_starts_at?st.profile.access_starts_at:new Date().toISOString();
       const expires=expiryFor(st.profile);
@@ -203,7 +230,13 @@
       }
       st.profile={...(st.profile||{}),email,active:true,access_starts_at:starts,access_expires_at:expires};
       st.duration='keep';
-      setMsg(`✓ Guardado para ${email}. El alumno ve los cambios la próxima vez que abra o vuelva a la app.`,'success',true);
+      let mailNote='';
+      if(st.notifyEmail){
+        try{await sendAccessEmail(email,firstTime?'welcome':'update',expires);mailNote=firstTime?' Le mandé el mail de bienvenida con el link para instalar la app.':' Le mandé un mail avisando la actualización.'}
+        catch(e){console.warn('Acceso guardado; no se pudo enviar el mail',e);mailWarning=`✓ Guardado para ${email}, pero no se pudo enviar el mail (${e.message}).`}
+      }
+      if(mailWarning)setMsg(mailWarning,'error',true);
+      else setMsg(`✓ Guardado para ${email}. El alumno ve los cambios la próxima vez que abra o vuelva a la app.${mailNote}`,'success',true);
       await loadList();
     }catch(e){setMsg(`No se pudo guardar: ${e.message}`,'error',true)}
     st.busy=false;draw();
@@ -332,6 +365,7 @@
       ${durationMarkup()}
       <div class="xa-block"><b class="xa-label">Contenidos <small>· desplegá una materia y tildá exactamente lo que querés habilitar</small></b><div class="xa-years">${years().map(yearMarkup).join('')}</div></div>
       ${currentSummary()}
+      <label class="xa-notify"><input type="checkbox" data-xa-notify ${st.notifyEmail?'checked':''}> Avisarle por mail ${st.profile?'que le actualicé el acceso':'(bienvenida + link para instalar la app)'}</label>
       <button type="button" class="primary xa-save" data-xa-save ${st.busy?'disabled':''}>${st.busy?'Guardando…':'Guardar acceso'}</button>`;
   }
   function listMarkup(){
@@ -404,6 +438,7 @@
         st.sel[id]=T().toggle(id,sel(id),path,on);
         st.msg='';draw();return;
       }
+      if(t.hasAttribute?.('data-xa-notify')){st.notifyEmail=t.checked;return}
       if(t.hasAttribute?.('data-xa-date')){st.customDate=t.value;st.duration=t.value?'custom':(st.profile?'keep':'1m');draw()}
     });
     el.addEventListener('input',e=>{
@@ -432,7 +467,7 @@
       .xa-block{display:grid;gap:8px}.xa-label{font-size:.9rem}.xa-label small{font-weight:700;color:var(--muted,#5b6b7a)}
       .xa-pills{display:flex;flex-wrap:wrap;gap:6px}.xa-pills button,.xa-quick button{border:1px solid var(--border,#d8e5f0);background:var(--surface2,#f5f8fb);color:inherit;border-radius:999px;padding:7px 12px;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}
       .xa-pills button.is-on{background:var(--accent,#15579D);border-color:var(--accent,#15579D);color:#fff}
-      .xa-date{display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:800;color:var(--muted,#5b6b7a)}.xa-date input{font:inherit;padding:6px 8px;border:1px solid var(--border,#d8e5f0);border-radius:9px;background:var(--surface2,#f5f8fb);color:inherit}
+      .xa-notify{display:flex;align-items:center;gap:8px;margin:4px 0 10px;font-size:.85rem;font-weight:700;color:var(--muted,#5b6b7a)}.xa-notify input{width:18px;height:18px}.xa-date{display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:800;color:var(--muted,#5b6b7a)}.xa-date input{font:inherit;padding:6px 8px;border:1px solid var(--border,#d8e5f0);border-radius:9px;background:var(--surface2,#f5f8fb);color:inherit}
       .xa-years{display:grid;gap:8px}
       .xa-year{border:1px solid var(--border,#d8e5f0);border-radius:14px;overflow:hidden}
       .xa-row{width:100%;display:flex;align-items:center;gap:10px;padding:12px 14px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}

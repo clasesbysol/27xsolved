@@ -11,6 +11,7 @@ class MockSupabase{
     this.refresh=new Map(); // refresh_token -> email
     this.db={access_profiles:[],access_grants:[],student_profiles:[],student_year_changes:[],student_planner:[],activity_events:[],course_sections:[],exercises:[],exercise_solutions:[]};
     this.log=[];
+    this.mails=[];
   }
   addUser(email,{password=null,provider='google',confirmed=true,meta={}}={}){
     const u={id:crypto.randomUUID(),email,password,provider,confirmed_at:confirmed?new Date().toISOString():null,user_metadata:meta};
@@ -126,6 +127,12 @@ class MockSupabase{
     if(url.pathname==='/auth/v1/logout')return route.fulfill({status:204,headers:{'access-control-allow-origin':'*'}});
     if(url.pathname==='/auth/v1/recover')return json(200,{});
     if(url.pathname.startsWith('/auth/v1/'))return json(404,{msg:'not mocked'});
+    // ---------- Edge Function access-email (sólo admin) ----------
+    if(url.pathname==='/functions/v1/access-email'){
+      const w=this.who(headers);
+      if(!w?.admin)return json(403,{error:'Sólo el administrador puede enviar estos mails.'});
+      this.mails.push(body);return json(200,{ok:true});
+    }
     // ---------- REST ----------
     const m=/^\/rest\/v1\/([a-z_]+)$/.exec(url.pathname);
     if(!m)return json(404,{message:'not found'});
