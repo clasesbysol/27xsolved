@@ -11,9 +11,41 @@ Un proceso espontáneo es termodinámicamente favorable en el sentido considerad
 ### 2. Entalpía y entropía
 - **Entalpía (H):** a presión constante, su variación representa el calor intercambiado cuando solo hay trabajo presión-volumen. ΔH < 0: exotérmico; ΔH > 0: endotérmico.
 - **Entropía (S):** mide la dispersión de energía y la cantidad de configuraciones microscópicas disponibles. Más partículas gaseosas suele implicar mayor entropía; es una predicción cualitativa, no una regla absoluta.
-- **Tercer principio:** la entropía de un cristal perfecto tiende a cero cuando la temperatura tiende a 0 K. Este principio permite establecer entropías absolutas; el criterio de espontaneidad que se usa aquí se obtiene de la energía de Gibbs y la segunda ley.
+- **Tercer principio:** fija el cero de la entropía y permite tabular entropías absolutas (sección 3).
 
-### 3. Energía libre de Gibbs
+### 3. Tercer principio y entropías absolutas
+**Enunciado:** la entropía de una sustancia pura, en forma de cristal perfecto, es cero a la temperatura del cero absoluto (0 K).
+\[
+S(0\ \mathrm{K})=0\quad\text{(cristal perfecto)}
+\]
+**Interpretación microscópica (Boltzmann):** W es el número de configuraciones microscópicas compatibles con el estado.
+\[
+S=k_B\ln W
+\]
+En un cristal perfecto a 0 K cada partícula ocupa su lugar sin movimiento térmico: hay una sola configuración, W = 1, y ln 1 = 0. Un cristal con defectos conserva algo de entropía a 0 K (entropía residual). Formulación equivalente: **es imposible alcanzar el cero absoluto en un número finito de pasos.**
+
+**Consecuencia:** como la entropía tiene un cero definido, se mide cuánta entropía gana cada sustancia al calentarla desde 0 K hasta 298 K (sumando q_rev/T en cada tramo, incluidos los cambios de fase). Esos valores son las **entropías molares estándar absolutas S°** de las tablas, todas positivas.
+
+| | Entalpía H | Entropía S |
+|---|---|---|
+| ¿Tiene un cero natural? | No | Sí (tercer principio) |
+| ¿Qué se tabula? | ΔH°f, relativa a los elementos | S° absoluta |
+| Elementos en estado estándar | ΔH°f = 0 | S° ≠ 0 (ej.: O₂(g) = 205,2 J/(mol·K)) |
+| Unidades | kJ/mol | J/(mol·K) |
+
+**Error típico:** poner S° = 0 para O₂, H₂ o N₂ «porque son elementos». Eso vale para ΔH°f y ΔG°f, no para S°.
+
+**Ejemplo:** síntesis de amoníaco, N₂(g) + 3 H₂(g) → 2 NH₃(g), con S°: N₂ 191,6; H₂ 130,7; NH₃ 192,5 J/(mol·K) y ΔH°f(NH₃) = −46,1 kJ/mol.
+\[
+\Delta S^\circ=2(192{,}5)-[191{,}6+3(130{,}7)]=-198{,}7\ \mathrm{J/K}
+\]
+Es negativa: 4 mol de gas pasan a 2 mol de gas. Con la entalpía de la Ley de Hess (ΔH° = 2(−46,1) = −92,2 kJ):
+\[
+\Delta G^\circ=-92{,}2-(298{,}15)(-0{,}1987)\approx-33{,}0\ \mathrm{kJ}
+\]
+La síntesis es espontánea en condiciones estándar a 25 °C.
+
+### 4. Energía libre de Gibbs
 Para un proceso a temperatura y presión constantes:
 \[
 \Delta G=\Delta H-T\Delta S
@@ -28,7 +60,7 @@ En condiciones estándar:
 
 **Unidades:** T siempre en kelvin; ΔH en kJ/mol y ΔS en kJ/(mol·K), o ambas magnitudes en J. Convertir: 1 kJ = 1000 J. La temperatura estándar se toma como 298,15 K salvo indicación contraria. El signo de ΔG° se refiere a condiciones estándar; fuera de ellas debe considerarse la composición y ΔG = ΔG° + RT ln Q.
 
-### 4. Cuatro combinaciones de signos
+### 5. Cuatro combinaciones de signos
 | ΔH | ΔS | Resultado |
 |---|---|---|
 | − | + | ΔG < 0 a cualquier T positiva |
@@ -42,7 +74,7 @@ T_{\mathrm{umbral}}=\frac{\Delta H}{\Delta S}
 \]
 Solo tiene sentido físico si el cociente es positivo y si el modelo de ΔH y ΔS constantes resulta razonable en ese intervalo.
 
-### 5. Propiedades de formación
+### 6. Propiedades de formación
 Para cualquier propiedad de reacción X = H, G:
 \[
 \Delta X^\circ_{\mathrm{rxn}}=\sum_{i}\nu_i \Delta X^\circ_{f,i}(\text{productos})-\sum_{i}\nu_i \Delta X^\circ_{f,i}(\text{reactivos})
@@ -53,7 +85,7 @@ Para la entropía se usan **entropías molares estándar absolutas**:
 \]
 Los coeficientes estequiométricos multiplican cada valor. Los elementos en su estado estándar tienen ΔH°f = ΔG°f = 0, pero **no** S° = 0.
 
-### 6. Procedimiento general para resolver
+### 7. Procedimiento general para resolver
 1. Balancear la reacción y escribir los estados de agregación.
 2. Identificar si se solicitan predicciones cualitativas o cálculos.
 3. Construir sumas de productos y reactivos con coeficientes.
@@ -308,7 +340,7 @@ Es favorable para T > 974 K, aproximadamente.
 \]
 Tomando el valor real como referencia:
 \[
-\text{Error porcentual}=\frac{6,97}{2,59}\times100=\boxed{269,1%}
+\text{Error porcentual}=\frac{6,97}{2,59}\times100=\boxed{269,1\%}
 \]
 La aproximación predice correctamente el signo, pero exagera mucho la magnitud. **Nota:** el inciso d remite a «estimación en b», aunque la estimación de ΔG a 1200 K se realiza en **c**.
 

@@ -178,7 +178,7 @@
     ];
   }
 
-  // ---------- Procesos y Operaciones Químicas · 4.º (materia.html + unidades 4 y 5) ----------
+  // ---------- Procesos y Operaciones Químicas · 4.º (materia.html + unidades 4, termoquímica, 5 y 6) ----------
   const PROCESOS={
     label:'Procesos y Operaciones Químicas',
     rules:'La hoja de fórmulas del costado queda siempre visible para quien tenga acceso a la materia.',
@@ -188,6 +188,12 @@
         node('mapa','Mapa mental'),
         node('ejercicios','Ejercicios de la guía (10)',{kind:'exercises'}),
         node('parciales','Evaluaciones (4 modelos)',{kind:'exercises',tags:['eval']})
+      ]}),
+      // Termoquímica: va después del primer principio (ΔU) y antes de la entropía. procesos-hess-ui.js
+      node('hess','Termoquímica · Ley de Hess',{kind:'unit',children:[
+        node('teoria','Teoría'),
+        node('ejercicios','Ejercicios de la guía (10)',{kind:'exercises'}),
+        node('errores','Antes de entregar')
       ]}),
       node('u5','Unidad 5 · Segundo principio — Entropía',{kind:'unit',children:[
         node('simbolos','Símbolos y unidades'),
@@ -213,7 +219,7 @@
       ]})
     ],
     pages:{
-      'materia.html':{resumen:'u4/resumen',mapa:'u4/mapa',ejercicios:'u4/ejercicios',parciales:'u4/parciales','u5-simbolos':'u5/simbolos','u5-teoria':'u5/teoria','u5-mapa':'u5/mapa','u5-ejercicios':'u5/ejercicios','u5-original':'u5/original','u5-errores':'u5/errores','u6-teoria':'u6/teoria','u6-ejercicios':'u6/ejercicios'},
+      'materia.html':{resumen:'u4/resumen',mapa:'u4/mapa',ejercicios:'u4/ejercicios',parciales:'u4/parciales','u5-simbolos':'u5/simbolos','u5-teoria':'u5/teoria','u5-mapa':'u5/mapa','u5-ejercicios':'u5/ejercicios','u5-original':'u5/original','u5-errores':'u5/errores','hess-teoria':'hess/teoria','hess-ejercicios':'hess/ejercicios','hess-errores':'hess/errores','u6-teoria':'u6/teoria','u6-ejercicios':'u6/ejercicios'},
       // Página del TP (el TP figura aparte en el catálogo): rutas completas, ya con "tp/".
       'materia.html#tp':{'tpx-teoria':'tp/electroquimica/teoria','tpx-pilas':'tp/electroquimica/pilas','tpx-electrolisis':'tp/electroquimica/electrolisis','tpx-errores':'tp/electroquimica/errores'}
     }
