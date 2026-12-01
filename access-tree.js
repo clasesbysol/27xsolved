@@ -193,6 +193,7 @@
       node('hess','Termoquímica · Ley de Hess',{kind:'unit',children:[
         node('teoria','Teoría'),
         node('ejercicios','Ejercicios de la guía (10)',{kind:'exercises'}),
+        node('practica','Ejercicios de práctica (10)',{kind:'exercises'}),
         node('errores','Antes de entregar')
       ]}),
       node('u5','Unidad 5 · Segundo principio — Entropía',{kind:'unit',children:[
@@ -219,7 +220,7 @@
       ]})
     ],
     pages:{
-      'materia.html':{resumen:'u4/resumen',mapa:'u4/mapa',ejercicios:'u4/ejercicios',parciales:'u4/parciales','u5-simbolos':'u5/simbolos','u5-teoria':'u5/teoria','u5-mapa':'u5/mapa','u5-ejercicios':'u5/ejercicios','u5-original':'u5/original','u5-errores':'u5/errores','hess-teoria':'hess/teoria','hess-ejercicios':'hess/ejercicios','hess-errores':'hess/errores','u6-teoria':'u6/teoria','u6-ejercicios':'u6/ejercicios'},
+      'materia.html':{resumen:'u4/resumen',mapa:'u4/mapa',ejercicios:'u4/ejercicios',parciales:'u4/parciales','u5-simbolos':'u5/simbolos','u5-teoria':'u5/teoria','u5-mapa':'u5/mapa','u5-ejercicios':'u5/ejercicios','u5-original':'u5/original','u5-errores':'u5/errores','hess-teoria':'hess/teoria','hess-ejercicios':'hess/ejercicios','hess-practica':'hess/practica','hess-errores':'hess/errores','u6-teoria':'u6/teoria','u6-ejercicios':'u6/ejercicios'},
       // Página del TP (el TP figura aparte en el catálogo): rutas completas, ya con "tp/".
       'materia.html#tp':{'tpx-teoria':'tp/electroquimica/teoria','tpx-pilas':'tp/electroquimica/pilas','tpx-electrolisis':'tp/electroquimica/electrolisis','tpx-errores':'tp/electroquimica/errores'}
     }
