@@ -1,0 +1,18 @@
+/* Procesos · Termoquímica (Ley de Hess) — procesos-hess-ui.js */
+.hess-cards{display:grid;gap:22px;max-width:920px}
+.hess-card{border:1px solid #c7d6e4;border-radius:18px;padding:clamp(16px,2.6vw,28px);background:var(--surface,#fff);line-height:1.7}
+.hess-card>h3{margin:0 0 12px;font-size:1.3rem}
+.hess-card p{margin:.6rem 0}.hess-card ul{padding-left:1.4rem}.hess-card li{margin:.35rem 0}
+.hess-step{border-left:4px solid #4b85c1;background:rgba(70,140,210,.06);border-radius:10px;padding:12px 16px;margin:14px 0}
+.hess-step>h4{margin:0 0 6px;font-size:1.02rem;color:#245b92}
+.hess-step p{margin:.45rem 0}
+.hess-example{border-left-color:#e0a91a;background:rgba(252,199,23,.10)}
+.hess-example>h4{color:#8a6200}
+.hess-why{margin:.6rem 0;padding:8px 12px;border-radius:8px;background:rgba(80,160,110,.10);border:1px dashed rgba(60,140,90,.45);font-size:.96rem}
+.hess-why b{color:#2f7a4c}
+.hess-solution .hess-step:first-child{margin-top:0}
+html[data-theme='dark'] .hess-card{border-color:#3b566f}
+html[data-theme='dark'] .hess-step>h4{color:#8cc4ff}
+html[data-theme='dark'] .hess-example>h4{color:#f2c94c}
+html[data-theme='dark'] .hess-why b{color:#7fd6a0}
+@media(max-width:600px){.hess-step{padding:10px 11px}.hess-card .katex-display{overflow-x:auto;overflow-y:hidden}}
