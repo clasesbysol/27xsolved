@@ -120,6 +120,33 @@
         }
       ]
     }
+    ,{
+      id:'EV5',
+      eyebrow:'EVALUACIÓN MODELO 5 · ORIGINAL · TEMA 2',
+      title:'Tensión superficial · Tema 2',
+      meta:'Transcripción del Tema 2 de la misma evaluación (noviembre de 2026). Los problemas 1 y 3 coinciden con EV1; el 2 es Du Noüy con propagación de errores.',
+      note:'El perfil del problema 1 estaba en el pizarrón y la figura del problema 3 no aparece en la foto: se resuelven con el mismo planteo que EV1.1 y EV1.3.',
+      problems:[
+        {
+          key:'EV5.1',
+          title:'Chapa de aluminio sostenida por tensión superficial',
+          statement:'Sea el perfil expuesto en el pizarrón, calcule el espesor máximo que puede tener una chapa de aluminio con ese perfil para mantenerse en equilibrio sobre la superficie del agua por fuerzas de tensión superficial (datos: δaluminio = 2,7 kg/dm³; γagua = 72,8 dina/cm).',
+          answer:'Igual que EV1.1: eₘₐₓ = γ·Lef/(ρ·A·g) = 0,02751·(Lef/A) cm, con A y Lef leídos del perfil del pizarrón.'
+        },
+        {
+          key:'EV5.2',
+          title:'Du Noüy con propagación de errores',
+          statement:'Se intenta medir la tensión superficial de un líquido con un tensiómetro de Du Noüy; la lectura del tensiómetro es de 550 dyn, con un 5% de error, mientras que el anillo tiene un diámetro de 1,75 cm con un error de 0,03 cm.',
+          answer:'γ = F/(2πd) = 550/(2π·1,75) ≈ 50,0 dyn/cm; ε = 5% + 1,71% = 6,71% → γ = (50,0 ± 3,4) dyn/cm.'
+        },
+        {
+          key:'EV5.3',
+          title:'Capilaridad: hallar la tensión superficial con su error',
+          statement:'Los capilares de la figura poseen el mismo radio e igual ángulo de contacto (θ₁ = θ₂); encuentre su tensión superficial con su error. Datos: γagua = 72,8 dina/cm; δliq = 1300 kg/m³.',
+          answer:'Igual que EV1.3: γliq = γagua·(hliq·δliq)/(hagua·δagua) ≈ 146,7 dyn/cm (hliq = 9,3 mm, hagua = 6 mm). Error: εγ = Δh/hliq + Δh/hagua; con apreciación 0,5 mm ≈ 13,7% → ≈ (147 ± 20) dyn/cm.'
+        }
+      ]
+    }
   ];
 
   const guides = {};
@@ -439,6 +466,21 @@
     '“La calibración vuelve a dar la misma constante por división que en el ejemplo original, pero no porque yo la recuerde: la calculo. Después cada lectura se transforma en fuerza y cada fuerza se divide por 4πR para obtener γ.”',
     '73 divisiones > 68 divisiones, por lo tanto F₂ > F₁ y debe salir γ₂ > γ₁. Los resultados cumplen esa relación.'
   );
+  guides['EV5.2'] = GUIDE(
+    '<b>Idea central:</b> el anillo de Du Noüy toca el líquido por dentro y por fuera, así que la longitud de contacto es dos veces la circunferencia: L = 2·π·d. Después el error relativo de un cociente es la suma de los errores relativos.',
+    [
+      H('1. Datos', DATA([['Fuerza leída','F = 550 dyn ± 5%'],['Diámetro del anillo','d = (1,75 ± 0,03) cm']])),
+      H('2. Ley', M(String.raw`\gamma=\frac{F}{2\pi d}`)+M(String.raw`L=2\pi(1.75)=10.996\;\text{cm}`)),
+      H('3. Valor central', M(String.raw`\gamma=\frac{550}{10.996}=50.02\;\text{dyn/cm}`)),
+      H('4. Errores relativos', M(String.raw`\varepsilon_F=0.05\qquad\varepsilon_d=\frac{0.03}{1.75}=0.0171`)+M(String.raw`\varepsilon_\gamma=0.05+0.0171=0.0671`)+M(String.raw`\Delta\gamma=0.0671\cdot50.02=3.36\;\text{dyn/cm}`)),
+      H('5. Resultado', M(String.raw`\boxed{\gamma=(50.0\pm3.4)\;\text{dyn/cm}}`))
+    ],
+    '“Lo primero que miro es cuántas líneas de contacto hay: el anillo tiene borde interior y exterior, por eso 2πd. Error clásico: usar πd y obtener el doble.”',
+    '50 dyn/cm es menor que el agua (72,8): razonable para un líquido orgánico o una solución con tensioactivo.'
+  );
+  guides['EV5.1'] = guides['EV1.1'];
+  guides['EV5.3'] = guides['EV1.3'];
+
 
   function isAdminPhysics(){
     const pill=document.querySelector('.pill');
@@ -505,8 +547,8 @@
     return `<section class="modelEvaluations" id="physics-model-evaluations" data-model-evaluations="1">
       <div class="sectionHeading modelEvalIntro">
         <span>EVALUACIONES MODELO</span>
-        <h2>Pruebas reales + dos evaluaciones espejo</h2>
-        <p>Las dos primeras reproducen las evaluaciones fotografiadas. Las dos siguientes entrenan las mismas decisiones físicas con situaciones paralelas. En vista alumno se muestra solamente la respuesta final; el desarrollo docente aparece exclusivamente en modo Administrador.</p>
+        <h2>Pruebas reales + evaluaciones espejo</h2>
+        <p>EV1, EV2 y EV5 reproducen evaluaciones fotografiadas (EV5 es el Tema 2 de EV1). EV3 y EV4 entrenan las mismas decisiones físicas con situaciones paralelas. En vista alumno se muestra solamente la respuesta final; el desarrollo docente aparece exclusivamente en modo Administrador.</p>
       </div>
       ${evaluations.map(ev=>`<section class="modelEvalGroup">
         <header class="modelEvalGroupHead"><small>${E(ev.eyebrow)}</small><h3>${E(ev.title)}</h3><p>${E(ev.meta)}</p></header>
