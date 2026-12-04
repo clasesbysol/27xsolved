@@ -7,4 +7,61 @@ html+=exercise('1. Órdenes de reacción A + 2B → C','[A] = 0,1; 0,2; 0,1; 0,1
 html+=exercise('2. Respuestas breves','a) 2N₂O₅ → 4NO₂ + O₂; formación O₂ = 1,4×10⁻³ M/s. b) Choques que originan productos. c) Exponente en ley de velocidad. d) Catalizador que disminuye velocidad.',step('Respuestas',f('v_{NO_2}=4v_{O_2}=5,6\\cdot10^{-3}\\ M/s')+'<p>b) Choques efectivos. c) Orden parcial. d) Inhibidor.</p>'));
 html+=exercise('3. Equilibrio H₂ + CO₂ ⇌ H₂O + CO','Kc=4,2 a 1650 °C; 0,80 mol de cada reactivo en 3,5 L. Sentido y concentraciones.',step('Cociente y tabla',f('[H_2]_0=[CO_2]_0=0,80/3,5=0,2286\\ M')+f('Q_c=0<K_c\\Rightarrow\\text{derecha}')+f('[H_2]=[CO_2]=0,2286-x')+f('[H_2O]=[CO]=x'))+step('Resolver',f('4,2=\\frac{x^2}{(0,2286-x)^2}')+f('x=\\frac{\\sqrt{4,2}\\cdot0,2286}{1+\\sqrt{4,2}}=0,1536\\ M')+f('[H_2]=[CO_2]=0,0750\\ M')+f('[H_2O]=[CO]=0,1536\\ M')));
 html+=exercise('4. Síntesis de amoníaco','N₂ + 3H₂ ⇌ 2NH₃, exotérmica. Efectos de comprimir, agregar NH₃ y calentar.',step('Le Châtelier','<p>a) Comprimir favorece productos: 2 moles gaseosos frente a 4. b) Agregar NH₃ favorece reactivos. c) Aumentar temperatura favorece reactivos porque la reacción directa libera calor.</p>'));
-u.sections.push({key:'qg5-evaluaciones',label:'Evaluaciones resueltas',kicker:'PRUEBAS · PASO A PASO',html});})();
+u.sections.push({key:'qg5-evaluaciones',label:'Evaluaciones resueltas',kicker:'PRUEBAS · PASO A PASO',html});
+/* ---- Noviembre 2026: modelo de evaluación + evaluación de cinética (resueltas) ---- */
+(function(){const R=String.raw;const fig=(s,c)=>K.figure?K.figure(s,c):s;
+const SVG_NO=`<svg viewBox="0 0 640 270" role="img" aria-label="Perfil de energía de dos etapas: primera barrera mayor (paso lento), intermediario N2O, segunda barrera menor, productos por debajo de los reactivos">
+<line x1="50" y1="240" x2="620" y2="240" stroke="currentColor" stroke-width="1.5"/><line x1="50" y1="240" x2="50" y2="15" stroke="currentColor" stroke-width="1.5"/>
+<text x="610" y="260" text-anchor="end" font-size="13" fill="currentColor">avance de la reacción</text><text x="58" y="22" font-size="13" fill="currentColor">E</text>
+<path d="M60 150 H130 C190 150 200 35 250 35 C300 35 305 125 345 125 C385 125 395 85 425 85 C460 85 470 200 520 200 H610" fill="none" stroke="#15579D" stroke-width="3.5"/>
+<text x="62" y="142" font-size="12" fill="currentColor"><tspan x="62">2NO + 2H₂</tspan><tspan x="62" dy="14">(reactivos)</tspan></text>
+<text x="250" y="27" text-anchor="middle" font-size="12" fill="#c0392b">ET₁ (paso lento)</text>
+<text x="345" y="148" text-anchor="middle" font-size="12" fill="currentColor">N₂O + H₂O + H₂</text><text x="345" y="162" text-anchor="middle" font-size="11" fill="currentColor">(intermediario)</text>
+<text x="425" y="77" text-anchor="middle" font-size="12" fill="#1E9E6A">ET₂ (rápido)</text>
+<text x="608" y="192" text-anchor="end" font-size="12" fill="currentColor">N₂ + 2H₂O (productos)</text>
+<line x1="160" y1="150" x2="160" y2="40" stroke="#c0392b" stroke-width="2" stroke-dasharray="4 3"/><text x="155" y="100" text-anchor="end" font-size="12" fill="#c0392b">Ea₁</text>
+<line x1="395" y1="125" x2="395" y2="90" stroke="#1E9E6A" stroke-width="2" stroke-dasharray="4 3"/><text x="390" y="112" text-anchor="end" font-size="12" fill="#1E9E6A">Ea₂</text>
+<line x1="560" y1="150" x2="560" y2="200" stroke="#F38C1B" stroke-width="2"/><line x1="130" y1="150" x2="565" y2="150" stroke="#F38C1B" stroke-width="1" stroke-dasharray="3 4"/><text x="566" y="180" font-size="12" fill="#F38C1B">ΔH &lt; 0</text>
+</svg>`;const SVG_HI=`<svg viewBox="0 0 640 270" role="img" aria-label="Perfil de energía de tres etapas: dos barreras bajas (pasos rápidos) y la tercera más alta (paso lento); productos por debajo de los reactivos">
+<line x1="50" y1="240" x2="620" y2="240" stroke="currentColor" stroke-width="1.5"/><line x1="50" y1="240" x2="50" y2="15" stroke="currentColor" stroke-width="1.5"/>
+<text x="610" y="260" text-anchor="end" font-size="13" fill="currentColor">avance de la reacción</text><text x="58" y="22" font-size="13" fill="currentColor">E</text>
+<path d="M60 160 H105 C140 160 150 105 175 105 C200 105 210 135 235 135 C265 135 275 95 300 95 C325 95 335 120 360 120 C395 120 410 35 445 35 C485 35 495 205 535 205 H610" fill="none" stroke="#15579D" stroke-width="3.5"/>
+<text x="62" y="152" font-size="12" fill="currentColor"><tspan x="62">H₂ + I₂</tspan></text>
+<text x="175" y="97" text-anchor="middle" font-size="11" fill="#1E9E6A">ET₁</text><text x="300" y="87" text-anchor="middle" font-size="11" fill="#1E9E6A">ET₂</text><text x="445" y="27" text-anchor="middle" font-size="12" fill="#c0392b">ET₃ (paso lento)</text>
+<text x="235" y="155" text-anchor="middle" font-size="11" fill="currentColor">2I + H₂</text><text x="360" y="140" text-anchor="middle" font-size="11" fill="currentColor">H₂I + I</text>
+<text x="608" y="197" text-anchor="end" font-size="12" fill="currentColor">2HI (productos)</text>
+<line x1="380" y1="120" x2="380" y2="40" stroke="#c0392b" stroke-width="2" stroke-dasharray="4 3"/><text x="375" y="80" text-anchor="end" font-size="12" fill="#c0392b">Ea₃ (la mayor)</text>
+<line x1="575" y1="160" x2="575" y2="205" stroke="#F38C1B" stroke-width="2"/><line x1="105" y1="160" x2="580" y2="160" stroke="#F38C1B" stroke-width="1" stroke-dasharray="3 4"/><text x="581" y="187" font-size="12" fill="#F38C1B">ΔH &lt; 0</text>
+</svg>`;
+let h='<p>Dos pruebas de cinética química de 4.º año (noviembre de 2026): el <b>modelo de evaluación</b> que entregó la profesora y la <b>evaluación</b> tomada. Los valores de los gráficos se leen de la grilla, así que pueden diferir en la segunda cifra.</p>';
+h+='<h3>Modelo de evaluación · Cinética química</h3>';
+h+=exercise('1. Mecanismo NO + H₂','El monóxido de nitrógeno reacciona con hidrógeno para dar nitrógeno y agua (todo gaseoso), en dos etapas: la primera lenta (2 NO + H₂ → N₂O + H₂O) y la segunda rápida (N₂O + H₂ → N₂ + H₂O). i) Pasos y ecuación global con estados. ii) Diagrama de energía (exotérmica). iii) Ley empírica de velocidad.',
+ step('i) Mecanismo y global',f(R`\text{Etapa 1 (lenta): }2NO_{(g)}+H_{2(g)}\rightarrow N_2O_{(g)}+H_2O_{(g)}`)+f(R`\text{Etapa 2 (rápida): }N_2O_{(g)}+H_{2(g)}\rightarrow N_{2(g)}+H_2O_{(g)}`)+f(R`\text{Global: }2NO_{(g)}+2H_{2(g)}\rightarrow N_{2(g)}+2H_2O_{(g)}`)+'<p>El N₂O se forma y se consume: es el <b>intermediario</b>.</p>')
++step('ii) Diagrama de energía',fig(SVG_NO,'Dos máximos (estados de transición), un mínimo intermedio (N₂O). La barrera de la etapa 1 es la mayor porque es la lenta. Productos por debajo de reactivos: ΔH &lt; 0.'))
++step('iii) Ley de velocidad',f(R`v=k[NO]^2[H_2]`)+'<p>La da la etapa lenta (elemental): orden 2 en NO, 1 en H₂, orden global 3.</p>'));
+h+=exercise('2. Descomposición del H₂O₂ (gráfico)','Gráfico [H₂O₂] vs t: 0,8 M (0 min) → 0,5 M (10 min) → 0,3 M (20 min) → 0,2 M (30 min). Produce 1 mol de agua líquida y 0,5 mol de O₂ en un solo paso. i) Ecuación global. ii) Velocidad media en cada intervalo. iii) Función del KI. iv) k si el tiempo medio es 2 min.',
+ step('i) Ecuación',f(R`H_2O_{2(aq)}\rightarrow H_2O_{(l)}+\tfrac12O_{2(g)}`))
++step('ii) Velocidades medias',f(R`v=-\frac{\Delta[H_2O_2]}{\Delta t}`)+f(R`v_I=\frac{0{,}8-0{,}5}{600\,s}=5{,}0\cdot10^{-4}\ M/s\ (0{,}030\ M/min)`)+f(R`v_{II}=\frac{0{,}5-0{,}3}{600\,s}=3{,}3\cdot10^{-4}\ M/s\ (0{,}020\ M/min)`)+f(R`v_{III}=\frac{0{,}3-0{,}2}{600\,s}=1{,}7\cdot10^{-4}\ M/s\ (0{,}010\ M/min)`)+'<p>La velocidad baja con el tiempo porque baja la concentración del reactivo.</p>')
++step('iii) KI','<p>Es un <b>catalizador</b> (homogéneo): ofrece un camino con menor energía de activación, no se consume (se recupera al final), se usa en poca cantidad, no cambia ΔH ni los productos y es específico.</p>')
++step('iv) Constante',f(R`\text{Un solo paso unimolecular}\Rightarrow\text{orden 1}`)+f(R`t_{1/2}=\frac{\ln2}{\upsilon_A k}\Rightarrow k=\frac{0{,}693}{1\cdot2\ min}=0{,}347\ min^{-1}=5{,}78\cdot10^{-3}\ s^{-1}`)));
+h+=exercise('3. Arrhenius A + B → C (327 °C y 443 °C)','k = 0,385 M⁻¹s⁻¹ a 327 °C y 16,0 M⁻¹s⁻¹ a 443 °C. i) Eₐ. ii) Factor preexponencial. iii) k a 500 °C.',
+ step('Temperaturas en kelvin',f(R`T_1=600{,}15\ K\quad T_2=716{,}15\ K\quad T_3=773{,}15\ K`))
++step('i) Energía de activación',f(R`\ln\frac{k_2}{k_1}=\frac{E_a}{R}\left(\frac1{T_1}-\frac1{T_2}\right)`)+f(R`\ln\frac{16{,}0}{0{,}385}=3{,}727\qquad\frac1{T_1}-\frac1{T_2}=2{,}699\cdot10^{-4}\ K^{-1}`)+f(R`E_a=\frac{8{,}314\cdot3{,}727}{2{,}699\cdot10^{-4}}=1{,}15\cdot10^{5}\ J/mol\approx115\ kJ/mol`))
++step('ii) Factor preexponencial',f(R`A=k_1\,e^{E_a/RT_1}=0{,}385\,e^{114812/(8{,}314\cdot600{,}15)}\approx3{,}8\cdot10^{9}\ M^{-1}s^{-1}`))
++step('iii) k a 500 °C',f(R`k_3=A\,e^{-E_a/RT_3}\approx66\ M^{-1}s^{-1}`)+'<p>Control: 500 °C está por encima de 443 °C, así que k₃ &gt; 16,0. ✔</p>'));
+h+='<h3>Evaluación · Cinética química (noviembre de 2026)</h3>';
+h+=exercise('1. Formación de HI en tres etapas','HI a partir de H₂ e I₂ en tres etapas: las dos primeras rápidas y la última lenta. 1) I₂ → 2 I·. 2) I· + H₂ → H₂I. 3) H₂I + I· → 2 HI. i) Mecanismo y global. ii) Diagrama de energía (exotérmica). iii) Ley empírica.',
+ step('i) Mecanismo',f(R`\text{1 (rápida): }I_{2(g)}\rightarrow2I_{(g)}`)+f(R`\text{2 (rápida): }I_{(g)}+H_{2(g)}\rightarrow H_2I_{(g)}`)+f(R`\text{3 (lenta): }H_2I_{(g)}+I_{(g)}\rightarrow2HI_{(g)}`)+f(R`\text{Global: }H_{2(g)}+I_{2(g)}\rightarrow2HI_{(g)}`)+'<p>Intermediarios: I (átomos/radicales de iodo) y H₂I.</p>')
++step('ii) Diagrama',fig(SVG_HI,'Tres máximos; el tercero es el más alto (etapa lenta). Dos mínimos intermedios. Productos debajo de reactivos.'))
++step('iii) Ley de velocidad',f(R`v=k_3[H_2I][I]`)+'<p>Como H₂I e I son intermediarios, se reemplazan usando los equilibrios rápidos previos ([I]² ∝ [I₂], [H₂I] ∝ [I][H₂]):</p>'+f(R`v=k[H_2][I_2]`)+'<p>Orden 1 en cada reactivo, orden global 2 (es la ley experimental del HI).</p>'));
+h+=exercise('2. Descomposición del N₂O₅ (gráfico)','N₂O₅ → NO₂ + O₂, todo gaseoso; se forma medio mol de O₂. Gráfico: [N₂O₅] ≈ 0,22 M a t = 0 y ≈ 0,08 M a 4 min; [NO₂] ≈ 0,25 M a 2 min. i) Ecuación global. ii) k si el tiempo medio es 8 min. iii) Velocidad media de descomposición del N₂O₅ a los 4 min y de formación del NO₂ a los 2 min (M/s).',
+ step('i) Ecuación',f(R`N_2O_{5(g)}\rightarrow2NO_{2(g)}+\tfrac12O_{2(g)}`))
++step('ii) Constante (orden 1)',f(R`k=\frac{\ln2}{\upsilon_A t_{1/2}}=\frac{0{,}693}{1\cdot8\ min}=0{,}0866\ min^{-1}=1{,}44\cdot10^{-3}\ s^{-1}`)+'<p>La descomposición del N₂O₅ es de primer orden. Si se escribiera 2 N₂O₅ → 4 NO₂ + O₂ (υ = 2), k quedaría a la mitad: 0,0433 min⁻¹.</p>')
++step('iii) Velocidades medias',f(R`v_{N_2O_5}=-\frac{0{,}08-0{,}22}{240\,s}\approx5{,}8\cdot10^{-4}\ M/s`)+f(R`v_{NO_2}=\frac{0{,}25-0}{120\,s}\approx2{,}1\cdot10^{-3}\ M/s`)+'<p>Ojo con las unidades: el gráfico está en minutos y piden M/s (×60 s).</p>'));
+h+=exercise('3. Arrhenius A + B → C (327 °C y 510 °C)','k = 0,465 M⁻¹s⁻¹ a 327 °C y 20,0 M⁻¹s⁻¹ a 510 °C. i) Eₐ. ii) Factor preexponencial. iii) k a 650 °C.',
+ step('Temperaturas',f(R`T_1=600{,}15\ K\quad T_2=783{,}15\ K\quad T_3=923{,}15\ K`))
++step('i) Eₐ',f(R`\ln\frac{20{,}0}{0{,}465}=3{,}761\qquad\frac1{T_1}-\frac1{T_2}=3{,}894\cdot10^{-4}\ K^{-1}`)+f(R`E_a=\frac{8{,}314\cdot3{,}761}{3{,}894\cdot10^{-4}}=8{,}03\cdot10^{4}\ J/mol\approx80{,}3\ kJ/mol`))
++step('ii) A',f(R`A=0{,}465\,e^{80319/(8{,}314\cdot600{,}15)}\approx4{,}6\cdot10^{6}\ M^{-1}s^{-1}`))
++step('iii) k a 650 °C',f(R`k_3=A\,e^{-E_a/RT_3}\approx130\ M^{-1}s^{-1}`)));
+u.sections.push({key:'qg5-evaluaciones-nov26',label:'Evaluaciones resueltas · noviembre 2026',kicker:'MODELO + EVALUACIÓN · PASO A PASO',html:h});})();
+})();

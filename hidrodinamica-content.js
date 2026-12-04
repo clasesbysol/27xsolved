@@ -656,6 +656,27 @@ ${table(['Ejercicio','Tema','Sección de teoría'],[['5.1','Caudal y volumen','C
 <p>Cinco ejercicios más de continuidad, incluidas bifurcaciones y ramales.</p>
 <div data-hidro-caudal></div>`);
 
+  // ---------- Evaluación real · Hidrodinámica y viscosidad (Tema 1, noviembre 2026) ----------
+  add('evaluacion','Evaluación resuelta · Hidrodinámica y viscosidad','EVALUACIÓN REAL · TEMA 1',`
+<p>Transcripción de la evaluación de <b>Física Aplicada · Hidrodinámica – Viscosidad · Tema 1</b> (Prof. Fernando Giovannetti), resuelta paso a paso. Se parece a los ejercicios C3, 5.8 y 5.9 de la guía.</p>
+<h3>Problema 1 · Bifurcación</h3>
+<p>Un tubo de 12 cm de diámetro transporta agua con velocidad 1,5 m/s. A cierta distancia se bifurca en dos ramas: una de 3 cm y otra de 7 cm de diámetro. Ambas transportan el mismo caudal. Calcular: a) la velocidad del agua en cada rama; b) el volumen que egresa del sistema en 20 minutos; c) si se bloquea una de las ramas, ¿qué diámetro debería tener la otra para aumentar la velocidad 16 veces?</p>
+${step('Caudal total',chain(R`Q=S\,v=\frac{\pi d^2}{4}v`,R`Q=\frac{\pi(0{,}12\ m)^2}{4}\cdot1{,}5\ m/s=0{,}01696\ m^3/s\approx17\ L/s`))}
+${step('a) Cada rama lleva Q/2',chain(R`Q_r=\frac{Q}{2}=8{,}48\cdot10^{-3}\ m^3/s`,R`v_{3}=\frac{Q_r}{\pi(0{,}015)^2}=12{,}0\ m/s`,R`v_{7}=\frac{Q_r}{\pi(0{,}035)^2}=2{,}20\ m/s`)+`<p>Atajo: v = v₀·(D/d)²/2 → 1,5·(12/3)²/2 = 12 m/s y 1,5·(12/7)²/2 = 2,20 m/s.</p>`)}
+${step('b) Volumen en 20 min',chain(R`V=Q\,t=0{,}01696\cdot1200\ s=20{,}4\ m^3`)+`<p>Todo lo que entra por el tubo principal sale por las ramas (continuidad).</p>`)}
+${step('c) Una sola rama',chain(R`v'=16\,v_0\Rightarrow\frac{\pi D^2}{4}v_0=\frac{\pi d^2}{4}16v_0`,R`d=\frac{D}{4}=\frac{12\ cm}{4}=3\ cm`)+`<p>Todo el caudal pasa por una rama; para que la velocidad sea 16 veces la del tubo principal (24 m/s), la sección tiene que ser 16 veces menor → el diámetro, 4 veces menor. Si en cambio se interpreta “16 veces la que tenía la rama de 7 cm” (2,20 → 35,3 m/s), da d ≈ 2,47 cm.</p>`)}
+<h3>Problema 2 · Poiseuille comparativo</h3>
+<p>El caudal de un líquido que circula en régimen laminar por un tubo debido a una diferencia de presión de 1,5 atm es de 5,9 pulg³/s. ¿Qué caudal circulará por otro cuyo radio es 2,5 veces mayor, si recorre el mismo trayecto, siendo el líquido 3 veces más viscoso y la diferencia de presión la mitad de la anterior?</p>
+${step('Ley de Poiseuille y cociente',chain(R`Q=\frac{\pi\,\Delta p\,r^4}{8\,\eta\,L}`,R`\frac{Q_2}{Q_1}=\frac{\Delta p_2}{\Delta p_1}\left(\frac{r_2}{r_1}\right)^4\frac{\eta_1}{\eta_2}=\frac12\cdot2{,}5^4\cdot\frac13`,R`\frac{Q_2}{Q_1}=\frac{39{,}0625}{6}=6{,}51`))}
+${step('Resultado',chain(R`Q_2=6{,}51\cdot5{,}9=38{,}4\ pulg^3/s\approx629\ cm^3/s`)+`<p>Error típico: olvidar la cuarta potencia del radio (2,5⁴ = 39,06, no 2,5).</p>`)}
+<h3>Problema 3 · Viscosímetro de caída (Stokes)</h3>
+<p>Una esfera de aluminio de 0,85 cm de diámetro se deja caer en una probeta llena de aceite. Con velocidad constante desciende 35 cm en 10 s (δaceite = 0,92 kg/dm³; δAl = 5,24 slug/pie³). a) Viscosidad del aceite. b) Viscosidad cinemática. c) Error de la viscosidad si las divisiones de la probeta son de 0,2 cm y el tiempo tiene un error del 3%.</p>
+${step('Datos en CGS',chain(R`r=0{,}425\ cm\qquad v=\frac{35\ cm}{10\ s}=3{,}5\ cm/s`,R`\delta_{Al}=5{,}24\cdot0{,}5154=2{,}70\ g/cm^3\qquad\delta_{ac}=0{,}92\ g/cm^3`))}
+${step('a) Velocidad límite → η',chain(R`P=E+F_{Stokes}\Rightarrow\eta=\frac{2r^2g(\delta_e-\delta_l)}{9v}`,R`\eta=\frac{2(0{,}425)^2(980)(2{,}70-0{,}92)}{9\cdot3{,}5}`,R`\eta\approx20{,}0\ P`))}
+${step('b) Viscosidad cinemática',chain(R`\nu=\frac{\eta}{\delta}=\frac{20{,}0}{0{,}92}\approx21{,}8\ St\ (cm^2/s)`))}
+${step('c) Error',chain(R`\varepsilon_x=\frac{0{,}2}{35}=0{,}57\%\qquad\varepsilon_t=3\%`,R`\eta\propto\frac1v=\frac tx\Rightarrow\varepsilon_\eta=\varepsilon_x+\varepsilon_t=3{,}57\%`,R`\Delta\eta=0{,}0357\cdot20{,}0\approx0{,}7\ P\Rightarrow\eta=(20{,}0\pm0{,}7)\ P`)+`<p>Se toma como error de la distancia la apreciación de la probeta (una división, 0,2 cm).</p>`)}
+`);
+
   // ---------- 19. Repaso ----------
   add('repaso','Elegir el camino y repasar','ERRORES Y TARJETAS · 19',`
 <h3>¿Por dónde empiezo?</h3>
